@@ -1,0 +1,275 @@
+:root {
+    --bg: #f7fafc;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --sub: #475569;
+    --brand: #0ea5a4;
+    --brand-ink: #0b7a78;
+    --border: #e2e8f0;
+    --radius: 16px;
+
+    /* fluid type and spacing */
+    --step-0: clamp(14px, 1.1vw + 10px, 16px);
+    --step-1: clamp(18px, 1.4vw + 12px, 22px);
+    --step-2: clamp(24px, 2vw + 14px, 28px);
+    --space: clamp(16px, 2vw, 24px);
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: var(--step-0)/1.65 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Sidebar */
+nav {
+    width: 250px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: .2px;
+    margin-bottom: 16px
+}
+
+.meta {
+    color: var(--sub);
+    font-size: 13px;
+    margin-bottom: 24px
+}
+
+.menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1px solid transparent;
+    transition: all .15s ease;
+    margin-bottom: 8px;
+    background: transparent;
+}
+
+.menu a:hover {
+    border-color: var(--border);
+    background: #f8fafc
+}
+
+.menu a.active {
+    background: #ecfeff;
+    border-color: #99f6e4;
+    color: var(--brand-ink);
+    font-weight: 600
+}
+
+/* Main */
+main {
+    flex: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: calc(var(--space) + 8px);
+}
+
+.header,
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.header {
+    margin-bottom: 24px
+}
+
+.card {
+    margin-bottom: 20px
+}
+
+h1 {
+    margin: 0 0 8px 0;
+    font-size: var(--step-2)
+}
+
+h2 {
+    font-size: var(--step-1);
+    margin-top: 0
+}
+
+.lead {
+    color: var(--sub);
+    margin: 0
+}
+
+.grid {
+    display: grid;
+    gap: 20px
+}
+
+.grid.two {
+    grid-template-columns: 1fr 1fr
+}
+
+img.block {
+    width: 100%;
+    height: auto;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: #fafafa;
+}
+
+/* Footer */
+footer {
+    color: var(--sub);
+    font-size: 13px;
+    margin-top: 16px
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    nav {
+        width: 220px
+    }
+
+    .grid.two {
+        grid-template-columns: 1fr
+    }
+}
+
+/* keep nav visible until you add the topbar */
+@media (max-width: 720px) {
+    main {
+        padding: 20px
+    }
+}
+
+/* Button-like content cards */
+.contents a {
+    display: block;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform .05s ease, box-shadow .15s ease, border-color .15s ease;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.contents a:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .06);
+    transform: translateY(-1px);
+}
+
+.contents a:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .08)
+}
+
+.contents a:focus-visible {
+    outline: 3px solid #99f6e4;
+    outline-offset: 2px
+}
+
+/* tiny arrow to suggest click */
+.contents a::after {
+    content: "›";
+    margin-left: 8px;
+    float: right;
+    opacity: .6;
+}
+
+/* Topbar (mobile) */
+.topbar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    align-items: center;
+    gap: 12px;
+}
+
+#menuBtn {
+    font-size: 20px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+}
+
+#menuBtn:focus-visible {
+    outline: 3px solid #99f6e4;
+    outline-offset: 2px
+}
+
+.topbar-title {
+    font-weight: 700
+}
+
+/* Backdrop when menu is open */
+#backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .35);
+    z-index: 25;
+}
+
+/* Mobile layout */
+@media (max-width: 720px) {
+    .topbar {
+        display: flex
+    }
+
+    /* turn left sidebar into a slide-out panel */
+    nav {
+        position: fixed;
+        left: -260px;
+        top: 48px;
+        height: calc(100vh - 48px);
+        width: 250px;
+        transition: left .2s ease;
+        z-index: 40;
+        background: var(--panel);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    }
+
+    nav.open {
+        left: 0
+    }
+
+    /* reduce main padding (you already set a rule, this keeps it tidy) */
+    main {
+        padding: 20px
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    nav {
+        transition: none
+    }
+}
